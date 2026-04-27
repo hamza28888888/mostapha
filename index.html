@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#c17d3c">
+<title>MOSTAPH- MaçonPro</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --primary: #c17d3c;
+    --primary-dark: #8f5a27;
+    --primary-light: #f5e6d3;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --warning: #ea580c;
+    --warning-light: #fed7aa;
+    --info: #2563eb;
+    --info-light: #dbeafe;
+    --dark: #1a1714;
+    --gray: #6b6560;
+    --gray-light: #e0dbd3;
+    --white: #ffffff;
+    --bg: #f7f5f2;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Tahoma', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  /* App Layout */
+  .app {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+  }
+
+  /* Header */
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 16px;
+    border-radius: 0 0 24px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header p {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--white);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 16px 20px;
+    border-top: 1px solid var(--gray-light);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--gray);
+    font-size: 11px;
+    transition: all 0.2s;
+    padding: 6px 12px;
+    border-radius: 30px;
+  }
+
+  .nav-item.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .nav-item svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .nav-item.active svg {
+    stroke: var(--primary);
+  }
+
+  /* Main Content */
+  .main-content {
+    padding: 16px;
+    padding-bottom: 80px;
+  }
+
+  /* Pages */
+  .page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--dark);
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--primary);
+  }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* Tables */
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 12px 8px;
+    text-align: right;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--gray);
+    font-size: 12px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:active {
+    background: var(--primary-dark);
+    transform: scale(0.97);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: white;
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Floating Action Button */
+  .fab {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--primary);
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 90;
+  }
+
+  .fab:active {
+    transform: scale(0.95);
+    background: var(--primary-dark);
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-content {
+    background: var(--white);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px 24px 0 0;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .modal-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: var(--white);
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 16px;
+    border-top: 1px solid var(--gray-light);
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--gray);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .badge-success {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  .badge-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  .badge-warning {
+    background: var(--warning-light);
+    color: var(--warning);
+  }
+
+  .badge-info {
+    background: var(--info-light);
+    color: var(--info);
+  }
+
+  /* Empty State */
+  .empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray);
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Progress */
+  .progress {
+    height: 6px;
+    background: var(--gray-light);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--success);
+    transition: width 0.3s;
+  }
+
+  /* Search */
+  .search-box {
+    margin-bottom: 16px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-light);
+    border-radius: 30px;
+    font-size: 14px;
+    background: var(--white);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <h1>🏗 MOSTAPH</h1>
+    <p>MaçonPro — Gestion des chantiers</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Dashboard Page -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📊 Résumé des chantiers</span>
+        </div>
+        <div id="chantiersResume"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">⚠️ Paiements en attente</span>
+        </div>
+        <div id="pendingPayments"></div>
+      </div>
+    </div>
+
+    <!-- Clients Page -->
+    <div class="page" id="page-clients">
+      <div class="search-box">
+        <input type="text" id="searchClient" placeholder="🔍 بحث عن عميل..." onkeyup="renderClients()">
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">👥 العملاء</span>
+          <button class="btn btn-primary btn-sm" onclick="openClientModal()">+ جديد</button>
+        </div>
+        <div class="table-responsive">
+          <table style="width:100%">
+            <thead>
+              <tr><th>الاسم</th><th>الهاتف</th><th>الولاية</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="clientsList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Page -->
+    <div class="page" id="page-projects">
+      <div class="search-box">
+        <input type="text" id="searchProject" placeholder="🔍 بحث عن مشروع..." onkeyup="renderProjects()">
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🏗 المشاريع</span>
+          <button class="btn btn-primary btn-sm" onclick="openProjectModal()">+ جديد</button>
+        </div>
+        <div class="table-responsive">
+          <table style="width:100%">
+            <thead>
+              <tr><th>العميل</th><th>المبلغ</th><th>المتبقي</th><th>الحالة</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="projectsList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Materials Page -->
+    <div class="page" id="page-materials">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📦 المواد</span>
+          <button class="btn btn-primary btn-sm" onclick="openMaterialModal()">+ إضافة</button>
+        </div>
+        <div class="table-responsive">
+          <table style="width:100%">
+            <thead>
+              <tr><th>المادة</th><th>الكمية</th><th>السعر</th><th>المجموع</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="materialsList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workers Page -->
+    <div class="page" id="page-workers">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">👷 العمال</span>
+          <button class="btn btn-primary btn-sm" onclick="openWorkerModal()">+ جديد</button>
+        </div>
+        <div class="table-responsive">
+          <table style="width:100%">
+            <thead>
+              <tr><th>الاسم</th><th>المهنة</th><th>الأيام</th><th>المستحق</th><th>المدفوع</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="workersList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <div class="fab" onclick="showQuickAdd()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="navigateTo('dashboard')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>الرئيسية</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('clients')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>العملاء</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('projects')">
+      <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      <span>المشاريع</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('materials')">
+      <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>المواد</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('workers')">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>العمال</span>
+    </div>
+  </div>
+</div>
+
+<!-- Client Modal -->
+<div class="modal" id="clientModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>➕ عميل جديد</h3>
+      <button onclick="closeModal('clientModal')" style="background:none;border:none;font-size:24px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="clientId">
+      <div class="form-group"><label>الاسم الكامل</label><input type="text" id="clientName" placeholder="مثال: أحمد بن علي"></div>
+      <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="clientPhone" placeholder="05XX XX XX XX"></div>
+      <div class="form-group"><label>الولاية</label><input type="text" id="ClientWilaya" placeholder="مثال: وهران"></div>
+      <div class="form-group"><label>العنوان</label><textarea id="clientAddress" rows="2" placeholder="العنوان الكامل"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="closeModal('clientModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveClient()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Project Modal -->
+<div class="modal" id="projectModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>🏗 مشروع جديد</h3>
+      <button onclick="closeModal('projectModal')" style="background:none;border:none;font-size:24px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="projectId">
+      <div class="form-group"><label>العميل</label><select id="projectClient"></select></div>
+      <div class="form-group"><label>وصف المشروع</label><input type="text" id="projectDesc" placeholder="مثال: بناء فيلا + تشطيب"></div>
+      <div class="form-group"><label>مبلغ العقد (دج)</label><input type="number" id="projectAmount" placeholder="0"></div>
+      <div class="form-group"><label>المدفوع (دج)</label><input type="number" id="projectPaid" placeholder="0"></div>
+      <div class="form-group"><label>الحالة</label><select id="projectStatus"><option value="en_cours">قيد التنفيذ</option><option value="termine">منتهي</option><option value="pause">متوقف</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="closeModal('projectModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveProject()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Material Modal -->
+<div class="modal" id="materialModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>📦 إضافة مادة</h3>
+      <button onclick="closeModal('materialModal')" style="background:none;border:none;font-size:24px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>المشروع</label><select id="materialProject"></select></div>
+      <div class="form-group"><label>اسم المادة</label><input type="text" id="materialName" placeholder="مثال: إسمنت, حديد..."></div>
+      <div class="form-group"><label>الكمية</label><input type="number" id="materialQty" placeholder="0"></div>
+      <div class="form-group"><label>سعر الوحدة (دج)</label><input type="number" id="materialPrice" placeholder="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="closeModal('materialModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveMaterial()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Worker Modal -->
+<div class="modal" id="workerModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>👷 عامل جديد</h3>
+      <button onclick="closeModal('workerModal')" style="background:none;border:none;font-size:24px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="workerId">
+      <div class="form-group"><label>الاسم الكامل</label><input type="text" id="workerName" placeholder="مثال: محمد زياني"></div>
+      <div class="form-group"><label>المهنة</label><select id="workerJob"><option>معلم بناء</option><option>مساعد</option><option>كهربائي</option><option>سباك</option><option>دهان</option><option>بلاط</option></select></div>
+      <div class="form-group"><label>المشروع</label><select id="workerProject"></select></div>
+      <div class="form-group"><label>عدد الأيام</label><input type="number" id="workerDays" placeholder="0"></div>
+      <div class="form-group"><label>الأجر اليومي (دج)</label><input type="number" id="workerSalary" placeholder="0"></div>
+      <div class="form-group"><label>المدفوع (دج)</label><input type="number" id="workerPaid" placeholder="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="closeModal('workerModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveWorker()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal" id="paymentModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>💰 تسديد دفعة</h3>
+      <button onclick="closeModal('paymentModal')" style="background:none;border:none;font-size:24px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="paymentType">
+      <input type="hidden" id="paymentId">
+      <div id="paymentInfo" style="padding:12px;background:var(--primary-light);border-radius:12px;margin-bottom:16px;"></div>
+      <div class="form-group"><label>المبلغ (دج)</label><input type="number" id="paymentAmount" placeholder="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="closeModal('paymentModal')">إلغاء</button>
+      <button class="btn btn-success" onclick="processPayment()">تسديد</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Add Menu -->
+<div class="modal" id="quickAddModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>➕ إضافة سريعة</h3>
+      <button onclick="closeModal('quickAddModal')" style="background:none;border:none;font-size:24px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <button class="btn btn-primary" style="width:100%;margin-bottom:10px;justify-content:flex-start;" onclick="openClientModal(); closeModal('quickAddModal')">👥 عميل جديد</button>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:10px;justify-content:flex-start;" onclick="openProjectModal(); closeModal('quickAddModal')">🏗 مشروع جديد</button>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:10px;justify-content:flex-start;" onclick="openMaterialModal(); closeModal('quickAddModal')">📦 مادة جديدة</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:flex-start;" onclick="openWorkerModal(); closeModal('quickAddModal')">👷 عامل جديد</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// قاعدة البيانات - تخزين محلي
+// ============================================================
+const Storage = {
+  get(key) {
+    try {
+      return JSON.parse(localStorage.getItem('maconpro_' + key) || '[]');
+    } catch(e) {
+      return [];
+    }
+  },
+  set(key, data) {
+    localStorage.setItem('maconpro_' + key, JSON.stringify(data));
+  },
+  id() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2, 4);
+  }
+};
+
+// ============================================================
+// تهيئة البيانات التجريبية
+// ============================================================
+function initDemoData() {
+  if (Storage.get('clients').length > 0) return;
+  
+  // عملاء تجريبيين
+  const clients = [
+    { id: Storage.id(), name: 'أحمد بن علي', phone: '0555123456', wilaya: 'وهران', address: 'حي السلام، رقم 12' },
+    { id: Storage.id(), name: 'فاطمة مڨني', phone: '0661987654', wilaya: 'الجزائر', address: 'باب الزوار، رقم 5' },
+    { id: Storage.id(), name: 'كريم تومي', phone: '0770456789', wilaya: 'وهران', address: 'بئر الجير، رقم 8' }
+  ];
+  Storage.set('clients', clients);
+  
+  // مشاريع تجريبية
+  const projects = [
+    { id: Storage.id(), clientId: clients[0].id, description: 'بناء فيلا R+1', amount: 2500000, paid: 800000, status: 'en_cours' },
+    { id: Storage.id(), clientId: clients[1].id, description: 'ترميم شقة', amount: 850000, paid: 300000, status: 'en_cours' },
+    { id: Storage.id(), clientId: clients[2].id, description: 'تشطيب سكن', amount: 420000, paid: 420000, status: 'termine' }
+  ];
+  Storage.set('projects', projects);
+  
+  // مواد تجريبية
+  const materials = [
+    { id: Storage.id(), projectId: projects[0].id, name: 'إسمنت', qty: 200, price: 1200 },
+    { id: Storage.id(), projectId: projects[0].id, name: 'حديد 12mm', qty: 150, price: 1850 },
+    { id: Storage.id(), projectId: projects[1].id, name: 'طلاء', qty: 30, price: 2500 }
+  ];
+  Storage.set('materials', materials);
+  
+  // عمال تجريبيين
+  const workers = [
+    { id: Storage.id(), name: 'محمد زياني', job: 'معلم بناء', projectId: projects[0].id, days: 45, salary: 3000, paid: 90000 },
+    { id: Storage.id(), name: 'يوسف بن سعيد', job: 'كهربائي', projectId: projects[0].id, days: 15, salary: 4000, paid: 40000 }
+  ];
+  Storage.set('workers', workers);
+}
+
+initDemoData();
+
+// ============================================================
+// دوال مساعدة
+// ============================================================
+function formatMoney(n) {
+  return (n || 0).toLocaleString('fr-DZ') + ' دج';
+}
+
+function getClientName(clientId) {
+  const client = Storage.get('clients').find(c => c.id === clientId);
+  return client ? client.name : 'غير معروف';
+}
+
+// ============================================================
+// التنقل بين الصفحات
+// ============================================================
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  
+  document.getElementById('page-' + page).classList.add('active');
+  event.target.closest('.nav-item').classList.add('active');
+  
+  // تحديث البيانات حسب الصفحة
+  if (page === 'dashboard') refreshDashboard();
+  if (page === 'clients') renderClients();
+  if (page === 'projects') renderProjects();
+  if (page === 'materials') renderMaterials();
+  if (page === 'workers') renderWorkers();
+}
+
+// ============================================================
+// لوحة التحكم
+// ============================================================
+function refreshDashboard() {
+  const projects = Storage.get('projects');
+  const materials = Storage.get('materials');
+  const workers = Storage.get('workers');
+  
+  // إحصائيات
+  const totalCA = projects.reduce((sum, p) => sum + (p.amount || 0), 0);
+  const totalMaterials = materials.reduce((sum, m) => sum + ((m.qty || 0) * (m.price || 0)), 0);
+  const totalWorkers = workers.reduce((sum, w) => sum + ((w.days || 0) * (w.salary || 0)), 0);
+  const totalPaid = projects.reduce((sum, p) => sum + (p.paid || 0), 0);
+  const totalRemaining = totalCA - totalPaid;
+  const profit = totalCA - (totalMaterials + totalWorkers);
+  
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-value">${formatMoney(totalCA)}</div><div class="stat-label">إجمالي العقود</div></div>
+    <div class="stat-card"><div class="stat-value">${formatMoney(totalRemaining)}</div><div class="stat-label">المتبقي للتحصيل</div></div>
+    <div class="stat-card"><div class="stat-value">${formatMoney(profit)}</div><div class="stat-label">الأرباح</div></div>
+    <div class="stat-card"><div class="stat-value">${projects.length}</div><div class="stat-label">المشاريع</div></div>
+  `;
+  
+  // ملخص المشاريع
+  document.getElementById('chantiersResume').innerHTML = projects.map(p => {
+    const remaining = (p.amount || 0) - (p.paid || 0);
+    const percent = p.amount > 0 ? ((p.paid || 0) / p.amount * 100) : 0;
+    return `
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span><strong>${getClientName(p.clientId)}</strong></span>
+          <span>${formatMoney(p.amount)}</span>
+        </div>
+        <div style="font-size:12px;color:#666;margin-bottom:4px;">${p.description}</div>
+        <div class="progress"><div class="progress-bar" style="width:${percent}%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+          <span>مدفوع: ${formatMoney(p.paid)}</span>
+          <span style="color:var(--danger)">متبقي: ${formatMoney(remaining)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  // المدفوعات المستحقة
+  const pendingProjects = projects.filter(p => (p.amount || 0) > (p.paid || 0));
+  document.getElementById('pendingPayments').innerHTML = pendingProjects.length > 0 ? 
+    pendingProjects.map(p => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--gray-light)">
+        <div>
+          <div><strong>${getClientName(p.clientId)}</strong></div>
+          <div style="font-size:12px;">${p.description}</div>
+        </div>
+        <div>
+          <span class="badge badge-danger">${formatMoney((p.amount || 0) - (p.paid || 0))}</span>
+          <button class="btn btn-success btn-sm" style="margin-left:8px;" onclick="openPaymentModal('project','${p.id}','${getClientName(p.clientId)}',${(p.amount || 0) - (p.paid || 0)})">تسديد</button>
+        </div>
+      </div>
+    `).join('') : '<div class="empty">✅ جميع المدفوعات مستوفاة</div>';
+}
+
+// ============================================================
+// إدارة العملاء
+// ============================================================
+function renderClients() {
+  const search = document.getElementById('searchClient')?.value.toLowerCase() || '';
+  const clients = Storage.get('clients').filter(c => 
+    !search || c.name.toLowerCase().includes(search) || (c.phone || '').includes(search)
+  );
+  
+  document.getElementById('clientsList').innerHTML = clients.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong><br><small style="color:#666">${c.wilaya || ''}</small></td>
+      <td>${c.phone || '—'}</td>
+      <td>${c.wilaya || '—'}</td>
+      <td>
+        <button class="btn btn-sm" style="background:var(--info);color:white;" onclick="editClient('${c.id}')">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteClient('${c.id}')">🗑️</button>
+       </td>
+    </tr>
+  `).join('') || '<tr><td colspan="4"><div class="empty">لا يوجد عملاء</div></td></tr>';
+}
+
+function openClientModal() {
+  document.getElementById('clientId').value = '';
+  document.getElementById('clientName').value = '';
+  document.getElementById('clientPhone').value = '';
+  document.getElementById('ClientWilaya').value = '';
+  document.getElementById('clientAddress').value = '';
+  document.getElementById('clientModal').classList.add('open');
+}
+
+function editClient(id) {
+  const client = Storage.get('clients').find(c => c.id === id);
+  if (client) {
+    document.getElementById('clientId').value = client.id;
+    document.getElementById('clientName').value = client.name;
+    document.getElementById('clientPhone').value = client.phone || '';
+    document.getElementById('ClientWilaya').value = client.wilaya || '';
+    document.getElementById('clientAddress').value = client.address || '';
+    document.getElementById('clientModal').classList.add('open');
+  }
+}
+
+function saveClient() {
+  const id = document.getElementById('clientId').value || Storage.id();
+  const clients = Storage.get('clients').filter(c => c.id !== id);
+  clients.push({
+    id,
+    name: document.getElementById('clientName').value,
+    phone: document.getElementById('clientPhone').value,
+    wilaya: document.getElementById('ClientWilaya').value,
+    address: document.getElementById('clientAddress').value
+  });
+  Storage.set('clients', clients);
+  closeModal('clientModal');
+  renderClients();
+  refreshDashboard();
+}
+
+function deleteClient(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا العميل؟')) return;
+  Storage.set('clients', Storage.get('clients').filter(c => c.id !== id));
+  renderClients();
+  refreshDashboard();
+}
+
+// ============================================================
+// إدارة المشاريع
+// ============================================================
+function renderProjects() {
+  const search = document.getElementById('searchProject')?.value.toLowerCase() || '';
+  const projects = Storage.get('projects').filter(p => 
+    !search || getClientName(p.clientId).toLowerCase().includes(search) || p.description.toLowerCase().includes(search)
+  );
+  
+  document.getElementById('projectsList').innerHTML = projects.map(p => {
+    const remaining = (p.amount || 0) - (p.paid || 0);
+    const statusClass = p.status === 'termine' ? 'badge-success' : (p.status === 'pause' ? 'badge-warning' : 'badge-info');
+    const statusText = p.status === 'termine' ? 'منتهي' : (p.status === 'pause' ? 'متوقف' : 'قيد التنفيذ');
+    return `
+      <tr>
+        <td><strong>${getClientName(p.clientId)}</strong><br><small>${p.description}</small></td>
+        <td>${formatMoney(p.amount)}</td>
+        <td>${remaining > 0 ? formatMoney(remaining) : '<span class="badge badge-success">✅ مكتمل</span>'}</td>
+        <td><span class="badge ${statusClass}">${statusText}</span></td>
+        <td>
+          <button class="btn btn-sm" style="background:var(--info);color:white;" onclick="editProject('${p.id}')">✏️</button>
+          ${remaining > 0 ? `<button class="btn btn-success btn-sm" onclick="openPaymentModal('project','${p.id}','${getClientName(p.clientId)}',${remaining})">💰</button>` : ''}
+         </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5"><div class="empty">لا يوجد مشاريع</div></td><tr>';
+}
+
+function openProjectModal() {
+  document.getElementById('projectId').value = '';
+  document.getElementById('projectDesc').value = '';
+  document.getElementById('projectAmount').value = '';
+  document.getElementById('projectPaid').value = '';
+  document.getElementById('projectStatus').value = 'en_cours';
+  
+  const select = document.getElementById('projectClient');
+  select.innerHTML = '<option value="">اختر العميل</option>' + 
+    Storage.get('clients').map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  
+  document.getElementById('projectModal').classList.add('open');
+}
+
+function editProject(id) {
+  const project = Storage.get('projects').find(p => p.id === id);
+  if (project) {
+    document.getElementById('projectId').value = project.id;
+    document.getElementById('projectDesc').value = project.description;
+    document.getElementById('projectAmount').value = project.amount;
+    document.getElementById('projectPaid').value = project.paid;
+    document.getElementById('projectStatus').value = project.status;
+    
+    const select = document.getElementById('projectClient');
+    select.innerHTML = '<option value="">اختر العميل</option>' + 
+      Storage.get('clients').map(c => `<option value="${c.id}" ${c.id === project.clientId ? 'selected' : ''}>${c.name}</option>`).join('');
+    
+    document.getElementById('projectModal').classList.add('open');
+  }
+}
+
+function saveProject() {
+  const id = document.getElementById('projectId').value || Storage.id();
+  const projects = Storage.get('projects').filter(p => p.id !== id);
+  projects.push({
+    id,
+    clientId: document.getElementById('projectClient').value,
+    description: document.getElementById('projectDesc').value,
+    amount: parseFloat(document.getElementById('projectAmount').value) || 0,
+    paid: parseFloat(document.getElementById('projectPaid').value) || 0,
+    status: document.getElementById('projectStatus').value
+  });
+  Storage.set('projects', projects);
+  closeModal('projectModal');
+  renderProjects();
+  refreshDashboard();
+}
+
+// ============================================================
+// إدارة المواد
+// ============================================================
+function renderMaterials() {
+  const materials = Storage.get('materials');
+  document.getElementById('materialsList').innerHTML = materials.map(m => {
+    const total = (m.qty || 0) * (m.price || 0);
+    return `
+      <tr>
+        <td>${m.name} \n</td>
+        <td>${m.qty || 0}</td>
+        <td>${formatMoney(m.price)}</td>
+        <td>${formatMoney(total)}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteMaterial('${m.id}')">🗑️</button></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5"><div class="empty">لا يوجد مواد</div></td></tr>';
+}
+
+function openMaterialModal() {
+  const select = document.getElementById('materialProject');
+  select.innerHTML = '<option value="">اختر المشروع</option>' + 
+    Storage.get('projects').map(p => `<option value="${p.id}">${getClientName(p.clientId)} - ${p.description}</option>`).join('');
+  
+  document.getElementById('materialName').value = '';
+  document.getElementById('materialQty').value = '';
+  document.getElementById('materialPrice').value = '';
+  document.getElementById('materialModal').classList.add('open');
+}
+
+function saveMaterial() {
+  const materials = Storage.get('materials');
+  materials.push({
+    id: Storage.id(),
+    projectId: document.getElementById('materialProject').value,
+    name: document.getElementById('materialName').value,
+    qty: parseFloat(document.getElementById('materialQty').value) || 0,
+    price: parseFloat(document.getElementById('materialPrice').value) || 0
+  });
+  Storage.set('materials', materials);
+  closeModal('materialModal');
+  renderMaterials();
+  refreshDashboard();
+}
+
+function deleteMaterial(id) {
+  if (!confirm('حذف هذه المادة؟')) return;
+  Storage.set('materials', Storage.get('materials').filter(m => m.id !== id));
+  renderMaterials();
+  refreshDashboard();
+}
+
+// ============================================================
+// إدارة العمال
+// ============================================================
+function renderWorkers() {
+  const workers = Storage.get('workers');
+  document.getElementById('workersList').innerHTML = workers.map(w => {
+    const total = (w.days || 0) * (w.salary || 0);
+    const remaining = total - (w.paid || 0);
+    return `
+      <tr>
+        <td><strong>${w.name}</strong><br><small>${w.job}</small></td>
+        <td>${getClientName(w.projectId)}</td>
+        <td>${w.days || 0}</td>
+        <td>${formatMoney(total)}</td>
+        <td>
+          ${formatMoney(w.paid || 0)}
+          <div class="progress"><div class="progress-bar" style="width:${total > 0 ? ((w.paid || 0) / total * 100) : 0}%"></div></div>
+         </td>
+        <td>
+          <button class="btn btn-sm" style="background:var(--info);color:white;" onclick="editWorker('${w.id}')">✏️</button>
+          ${remaining > 0 ? `<button class="btn btn-success btn-sm" onclick="openPaymentModal('worker','${w.id}','${w.name}',${remaining})">💰</button>` : ''}
+         </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="6"><div class="empty">لا يوجد عمال</div></td></tr>';
+}
+
+function openWorkerModal() {
+  document.getElementById('workerId').value = '';
+  document.getElementById('workerName').value = '';
+  document.getElementById('workerDays').value = '';
+  document.getElementById('workerSalary').value = '';
+  document.getElementById('workerPaid').value = '';
+  
+  const select = document.getElementById('workerProject');
+  select.innerHTML = '<option value="">اختر المشروع</option>' + 
+    Storage.get('projects').map(p => `<option value="${p.id}">${getClientName(p.clientId)} - ${p.description}</option>`).join('');
+  
+  document.getElementById('workerModal').classList.add('open');
+}
+
+function editWorker(id) {
+  const worker = Storage.get('workers').find(w => w.id === id);
+  if (worker) {
+    document.getElementById('workerId').value = worker.id;
+    document.getElementById('workerName').value = worker.name;
+    document.getElementById('workerJob').value = worker.job;
+    document.getElementById('workerDays').value = worker.days;
+    document.getElementById('workerSalary').value = worker.salary;
+    document.getElementById('workerPaid').value = worker.paid;
+    
+    const select = document.getElementById('workerProject');
+    select.innerHTML = '<option value="">اختر المشروع</option>' + 
+      Storage.get('projects').map(p => `<option value="${p.id}" ${p.id === worker.projectId ? 'selected' : ''}>${getClientName(p.clientId)} - ${p.description}</option>`).join('');
+    
+    document.getElementById('workerModal').classList.add('open');
+  }
+}
+
+function saveWorker() {
+  const id = document.getElementById('workerId').value || Storage.id();
+  const workers = Storage.get('workers').filter(w => w.id !== id);
+  workers.push({
+    id,
+    name: document.getElementById('workerName').value,
+    job: document.getElementById('workerJob').value,
+    projectId: document.getElementById('workerProject').value,
+    days: parseFloat(document.getElementById('workerDays').value) || 0,
+    salary: parseFloat(document.getElementById('workerSalary').value) || 0,
+    paid: parseFloat(document.getElementById('workerPaid').value) || 0
+  });
+  Storage.set('workers', workers);
+  closeModal('workerModal');
+  renderWorkers();
+  refreshDashboard();
+}
+
+// ============================================================
+// المدفوعات
+// ============================================================
+function openPaymentModal(type, id, name, remaining) {
+  document.getElementById('paymentType').value = type;
+  document.getElementById('paymentId').value = id;
+  document.getElementById('paymentInfo').innerHTML = `
+    <div style="text-align:center">
+      <div style="font-size:16px;margin-bottom:8px;">${type === 'project' ? '👤 عميل' : '👷 عامل'}</div>
+      <div><strong>${name}</strong></div>
+      <div style="color:var(--danger);margin-top:8px;">المتبقي: ${formatMoney(remaining)}</div>
+    </div>
+  `;
+  document.getElementById('paymentAmount').value = '';
+  document.getElementById('paymentModal').classList.add('open');
+}
+
+function processPayment() {
+  const type = document.getElementById('paymentType').value;
+  const id = document.getElementById('paymentId').value;
+  const amount = parseFloat(document.getElementById('paymentAmount').value) || 0;
+  
+  if (amount <= 0) {
+    alert('الرجاء إدخال مبلغ صحيح');
+    return;
+  }
+  
+  if (type === 'project') {
+    const projects = Storage.get('projects').map(p => {
+      if (p.id === id) {
+        return { ...p, paid: (p.paid || 0) + amount };
+      }
+      return p;
+    });
+    Storage.set('projects', projects);
+    renderProjects();
+  } else {
+    const workers = Storage.get('workers').map(w => {
+      if (w.id === id) {
+        return { ...w, paid: (w.paid || 0) + amount };
+      }
+      return w;
+    });
+    Storage.set('workers', workers);
+    renderWorkers();
+  }
+  
+  closeModal('paymentModal');
+  refreshDashboard();
+}
+
+// ============================================================
+// دوال عامة
+// ============================================================
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('open');
+}
+
+function showQuickAdd() {
+  document.getElementById('quickAddModal').classList.add('open');
+}
+
+// إغلاق المودال عند النقر خارج المحتوى
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+});
+
+// تشغيل التطبيق
+refreshDashboard();
+</script>
+</body>
+</html>
